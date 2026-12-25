@@ -8,7 +8,8 @@ Nerdawy helps Egyptian readers find books and decide whether to travel to a stor
 
 - [Architecture document, sections A–E](capstone/architecture-document.pdf) (8 pages)
 - [Walkthrough slides](capstone/walkthrough-slides.pdf) (10 slides)
-- [Watch or download the captioned demo](capstone/demo.mp4) (3 min 20 s, silent terminal replay) and [read the walkthrough](capstone/walkthrough.txt)
+- [Watch or download the captioned demo](capstone/demo.mp4) (3 min 20 s, silent, scripted run of the local browser interface) and [read the walkthrough](capstone/walkthrough.txt)
+- [Terminal version of the same walkthrough](capstone/demo-terminal.mp4) (3 min 20 s, silent), the recording mentioned in the slides
 - [Run the proof of concept](poc/README.md)
 - [Architecture notes](docs/nerdawy-architecture.md), [governance pack](docs/governance-pack.md), [capacity calculations and sources](docs/Nerdawy-sizing.md)
 

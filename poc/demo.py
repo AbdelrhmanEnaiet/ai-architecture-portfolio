@@ -1,9 +1,13 @@
 """Local single-user UI. Start with python poc/demo.py."""
-from http.server import HTTPServer,BaseHTTPRequestHandler
+from concurrent.futures import ThreadPoolExecutor
+from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path
 from nerdawy import setup,answer
 import json,subprocess,sys
-db=setup()
+# Browsers keep spare idle connections open, so serve each one on its own thread.
+# SQLite stays on a single worker thread, which also keeps questions in order.
+worker=ThreadPoolExecutor(1)
+db=worker.submit(setup).result()
 class Handler(BaseHTTPRequestHandler):
     def send(self,b,t):
         self.send_response(200)
@@ -23,8 +27,8 @@ class Handler(BaseHTTPRequestHandler):
         if q=='/tests':
             run=subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','.'],cwd=Path(__file__).resolve().parent,capture_output=True,text=True)
             result=('TESTS',run.stderr)
-        else: result=answer(db,q)
+        else: result=worker.submit(answer,db,q).result()
         self.send(json.dumps(result).encode(),'application/json')
 if __name__=='__main__':
     print('Open http://127.0.0.1:8765')
-    HTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()

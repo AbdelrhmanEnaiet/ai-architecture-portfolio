@@ -20,4 +20,4 @@ The C3 files in diagrams/ show the target architecture. Ingest catalog descripti
 
 ## Optional browser interface
 
-Run `python -B demo.py` from this directory and open http://127.0.0.1:8765. The local server shares one simulated reader across tabs. Stop it with Ctrl+C. Keep it on loopback. The Run tests button invokes the same suite as the terminal. Only use synthetic inputs.
+Run `python -B demo.py` from this directory and open http://127.0.0.1:8765. The local server shares one simulated reader across tabs. Stop it with Ctrl+C. Keep it on loopback. Each answer shows a plain-language status next to its code, such as Stock update expired for STALE. The Run tests button invokes the same suite as the terminal. Only use synthetic inputs.
