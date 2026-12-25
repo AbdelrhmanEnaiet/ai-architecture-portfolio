@@ -8,9 +8,9 @@ Nerdawy helps Egyptian readers find books and decide whether to travel to a stor
 
 - [Architecture document, sections A–E](capstone/architecture-document.pdf) (8 pages)
 - [Walkthrough slides](capstone/walkthrough-slides.pdf) (10 slides)
-- [Watch or download the captioned demo](capstone/demo.mp4) (3 min 20 s, silent, scripted run of the local browser interface) and [read the walkthrough](capstone/walkthrough.txt)
-- [Terminal version of the same walkthrough](capstone/demo-terminal.mp4) (3 min 20 s, silent), the recording mentioned in the slides
-- [Run the proof of concept](poc/README.md)
+- [Watch or download the captioned demo](capstone/demo.mp4) (3 min 20 s, silent, scripted run of the local chat interface) and [read the walkthrough](capstone/walkthrough.txt)
+- [Run the proof of concept](poc/README.md) and see [what changed in v2, with before and after results](poc/EXPERIMENTS.md)
+- [Earlier terminal recording](capstone/demo-terminal.mp4), the one mentioned in the slides. It shows the first version of the demo
 - [Architecture notes](docs/nerdawy-architecture.md), [governance pack](docs/governance-pack.md), [capacity calculations and sources](docs/Nerdawy-sizing.md)
 
 ## Run locally
@@ -22,9 +22,9 @@ python -B -m unittest discover -s poc -v
 python -B poc/nerdawy.py
 ```
 
-Ask `Red Rising in Nasr City?`, then `طب الجيزة؟`, then `R17`. Type `exit` to finish. For the optional browser interface, run `python -B poc/demo.py` and open http://127.0.0.1:8765 locally.
+Ask `Something like Red Rising in Nasr City under 500 EGP`, then `Actually, make it 300 EGP`, then `طب الجيزة؟`, then `R17`. Type `exit` to finish. For the chat interface, run `python -B poc/demo.py` and open http://127.0.0.1:8765 locally.
 
-The runnable slice uses deterministic rules, tag overlap and synthetic SQLite data. Ten tests cover the demonstrated behavior. Hosted models, embeddings, the 300-case evaluation protocol and Kubernetes deployment are design proposals. All provider approvals and business outcomes remain unverified.
+The runnable slice uses deterministic rules, tag overlap and synthetic SQLite data. Twenty tests cover the demonstrated behavior: the original ten, which the PDF and slides mention, plus ten added in v2. No AI model runs in the demo. Hosted models, embeddings, the 300-case evaluation protocol and Kubernetes deployment are design proposals. All provider approvals and business outcomes remain unverified.
 
 ## Architecture views
 

@@ -195,7 +195,7 @@ Track p50/p95, errors, spend, empty retrievals, stale suppressions, ratings and 
 
 ### Evidence from the demonstration
 
-Ten deterministic tests pass against synthetic SQLite fixtures. They exercise freshness, isolation and read-only handoff. Hosted model quality, production latency and the planned 300-case suite remain unmeasured.
+Twenty deterministic tests pass against synthetic SQLite fixtures. They exercise freshness, price limits, corrections, isolation, outages and read-only handoff. Hosted model quality, production latency and the planned 300-case suite remain unmeasured.
 
 # E / Agent-ready extension hooks
 

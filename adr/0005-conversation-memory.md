@@ -99,7 +99,7 @@ SQL already runs in the platform and is enough for this load, so Redis is deferr
 
 **Risks accepted:**
 - A summary can lose or distort a detail. Tests cover budget corrections, removals, language switches, stale stock references, concurrent workers and failed writes.
-- The bundled demo implements only last-title continuity, so this design is untested in code.
+- The bundled demo keeps only the current book, branch and price limit. Summaries and expiry are untested in code.
 
 **Sets:** P5's session limits of 24 hours idle and seven days in total.
 
