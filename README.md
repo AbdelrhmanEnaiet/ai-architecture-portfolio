@@ -8,7 +8,7 @@ Nerdawy helps Egyptian readers find books and decide whether to travel to a stor
 
 - [Architecture document, sections A–E](capstone/architecture-document.pdf) (8 pages)
 - [Walkthrough slides](capstone/walkthrough-slides.pdf) (10 slides)
-- [Watch or download the captioned demo](capstone/demo.mp4) (3 min 20 s, silent, scripted run of the local chat interface) and [read the walkthrough](capstone/walkthrough.txt)
+- [Watch the demo video on Google Drive](https://drive.google.com/file/d/1Ku7VawH1XXJRI3TKX8HC6cXIhS12u4Wa/view?usp=sharing) (3 min 20 s, captioned, silent, scripted run of the local chat interface), [download it from this repository](capstone/demo.mp4) or [read the walkthrough](capstone/walkthrough.txt)
 - [Run the proof of concept](poc/README.md) and see [what changed in v2, with before and after results](poc/EXPERIMENTS.md)
 - [Earlier terminal recording](capstone/demo-terminal.mp4), the one mentioned in the slides. It shows the first version of the demo
 - [Architecture notes](docs/nerdawy-architecture.md), [governance pack](docs/governance-pack.md), [capacity calculations and sources](docs/Nerdawy-sizing.md)
