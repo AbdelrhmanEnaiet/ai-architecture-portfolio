@@ -63,8 +63,8 @@ Full records live in `adr/`.
 |-----|----------|--------------------|--------|--------|
 | [0001 LLM hosting](../adr/0001-llm-hosting-and-routing.md) | External API via adaptor layer, primary + fallback (vs. self-hosted, direct API) | Per-use cost and scrubber risk, for frontier Arabic quality and no upfront cost | P1, P2, P3, P5 | Accepted |
 | [0002 Database sync](../adr/0002-database-sync.md) | Tiered by data type and store capability: stock every 5 min for API stores, 5-min hold batches by timestamp, weekly catalog and reviews (vs. batch all, real-time all) | Pending reservations and slower paths for low-tier stores, for fresh data where stores can support it | P1, P4 | Accepted |
-| [0003 PII scrubbing](../adr/0003-pii-scrubbing-method.md) | Regex + NER + catalog allow-list (vs. regex only, NER only, local LLM) | Some mixed-language PII may slip through, for CPU-only, low-latency scrubbing in Egypt | P1, P2, P3, P5 | Accepted |
-| [0004 Evaluation](../adr/0004-evaluation-method.md) | DeepEval + pure Python (vs. either alone) | Two eval paths to maintain, for standard metrics plus scrubber-specific ones | P1, P2, P3, P5 | Accepted |
+| [0003 PII scrubbing](../adr/0003-pii-scrupper.md) | Regex + NER + catalog allow-list (vs. regex only, NER only, local LLM) | Some mixed-language PII may slip through, for CPU-only, low-latency scrubbing in Egypt | P1, P2, P3, P5 | Accepted |
+| [0004 Evaluation](../adr/0004-valuation-method.md) | DeepEval + pure Python (vs. either alone) | Two eval paths to maintain, for standard metrics plus scrubber-specific ones | P1, P2, P3, P5 | Accepted |
 
 ## 5. ARB checklist
  
