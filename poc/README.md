@@ -17,3 +17,7 @@ Synthetic inventory at a fixed instant. In-memory SQLite stores stock, requests 
 
 ## Proposed production flow
 The C3 files in diagrams/ show the target architecture. Ingest catalog descriptions and reviews into the Retrieval Index. Keep inventory in the platform Database. The Nerdawy Agent uses a restricted read interface and binds each lookup to the authenticated session. Resolve edition and branch before reporting stock. Re-evaluate the source timestamp at rendering time. Exclude stock claims from generated prose and insert only policy-approved fields. A reservation request via the App Backend remains pending until the store acknowledges the hold. Timestamp order resolves contention inside the batch only.
+
+## Optional browser interface
+
+Run `python -B demo.py` from this directory and open http://127.0.0.1:8765. The local server shares one simulated reader across tabs. Stop it with Ctrl+C. Keep it on loopback. The Run tests button invokes the same suite as the terminal. Only use synthetic inputs.

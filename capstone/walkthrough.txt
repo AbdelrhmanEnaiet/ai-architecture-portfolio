@@ -1,0 +1,57 @@
+0:00  Local book search
+python -B poc/nerdawy.py
+Nerdawy • simulation | Red Rising in Nasr City? | طب الجيزة؟ | R17 | exit
+Nerdawy helps readers decide whether a trip to a bookstore is worthwhile. This demo uses a fixed inventory snapshot. The terminal runs a local Python service. SQLite holds stock, a sample reservation and the last title for this session.
+
+0:20  A fresh report
+Red Rising in Nasr City?
+REPORTED • Red Rising — A rebel enters the ruling elite.
+Nasr City | Updated 4 min ago. Store reported 2 copies. No hold yet.
+Start with a title and a branch. Nasr City sent its report four minutes ago, inside the five-minute limit. Two copies appeared in the report. The store could still sell one, so the response distinguishes a report from a hold.
+
+0:40  A change of branch
+طب الجيزة؟
+STALE • Red Rising — ثائر بيتسلل للطبقة الحاكمة.
+الجيزة | آخر تحديث من 7 د. البيانات قديمة. اتصل قبل ما تروح.
+The reader asks “What about Giza?” in Egyptian Arabic. The session supplies the title from the previous turn. The Giza report is seven minutes old. The application hides the count and asks the reader to call before traveling.
+
+1:00  A daily file
+Red Rising في الدقي
+DAILY • Red Rising — ثائر بيتسلل للطبقة الحاكمة.
+الدقي | آخر تحديث من 800 د. الملف اليومي سجل 1. اتصل للتأكيد.
+Dokki uses a daily file. A report from 800 minutes ago falls inside the one-day window for this store. The reply attributes the count to the daily file. The reader still needs to call for confirmation.
+
+1:20  A phone-only store
+Red Rising في المعادي
+CALL • Red Rising — ثائر بيتسلل للطبقة الحاكمة.
+المعادي | التأكيد بالتليفون بس.
+Maadi has no connected inventory system. The code selects the phone-only policy for this branch. The same title produced three different levels of certainty. The store tier and source timestamp decide what the reader sees.
+
+1:40  Discovery and stock
+Similar to Red Rising in Nasr City?
+ZERO • Dune — Rival houses compete for control of a desert planet.
+Nasr City | Updated 1 min ago. Store reported zero copies.
+A discovery request combines a recommendation with a branch check. Shared catalog tags stand in for semantic retrieval. Dune shares a political theme. The stock lookup reports zero copies, so Nerdawy cannot promise pickup.
+
+2:00  Missing evidence
+Recommend something similar to The Hobbit
+ABSTAIN • No supported match.
+The Hobbit has no shared tags with the other two books in this small catalog. Nerdawy declines to invent a match. In production, we would also measure how often it declines answerable requests.
+
+2:20  Requesting a hold
+احجز Red Rising
+HANDOFF • اطلب الحجز من التطبيق. لسه مفيش حجز.
+The reader asks to reserve Red Rising. The assistant directs them to the app without changing any reservation. In the proposed system, the reader approves the request and the platform waits for store acknowledgement.
+
+2:40  Checking ownership
+R17
+PENDING • Awaiting store confirmation. Please wait before traveling.
+R17 is a separate request that already existed. The lookup checks the reference and the current account together. The store has yet to accept this request. A test also checks that another account cannot see its status.
+
+3:00  Regression tests
+python -B -m unittest discover -s poc
+..........
+Ran 10 tests in 0.003s
+
+OK
+We now run the Python test suite. Ten checks cover freshness boundaries, session isolation, lookup behavior and handoff. These results cover the simulation. Production still requires bilingual model evaluation, privacy review and load testing.

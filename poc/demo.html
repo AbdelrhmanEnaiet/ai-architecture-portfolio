@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nerdawy | Book finder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#102f42;font:20px Arial,sans-serif}header{background:#102f42;color:white;display:flex;align-items:center;justify-content:space-between;padding:21px 6%;font-size:17px}strong{font: bold 32px Georgia} main{max-width:1160px;margin:32px auto;padding:0 22px}h1{font: bold 40px Georgia;margin:0 0 12px}p{margin:10px 0 20px;color:#456175}form{display:flex;gap:12px;margin:18px 0}input,button{font:inherit;border:1px solid #bacccf;border-radius:8px;padding:15px;background:white;color:inherit}input{flex:1;min-width:0}button{cursor:pointer}form button{background:#08695e;color:white;padding:0 38px}#ideas button{font-size:17px;padding:9px 15px;margin:0 8px 6px 0}section{margin-top:20px;border-left:6px solid #098676;background:white;padding:22px 30px;min-height:190px}small{color:#08695e;font:bold 16px Arial;letter-spacing:1px}pre{font:24px/1.5 Arial;white-space:pre-wrap;margin:12px 0 0}#question{font:22px Arial;margin:8px 0}aside{font-size:16px;color:#456175;margin-top:18px}#ideas button:hover{background:#d9f2ec}
+</style><header><strong>Nerdawy</strong><span>Khaznet Kotob  /  Local simulation</span></header>
+<main><h1>Find a book near you</h1><p>Try Red Rising, Dune or The Hobbit in Nasr City, Giza, Dokki or Maadi.</p>
+<form><input aria-label="Question" dir="auto" required maxlength="400" placeholder="Ask about a title or branch"><button>Ask</button></form>
+<div id="ideas"></div><section><small id="status">READY</small><div id="question" dir="auto"></div><pre id="response">Choose an example or type a question.</pre></section>
+<aside>Fixed inventory snapshot   /   SQLite   /   No external model calls or real bookings</aside></main>
+<script>
+const el=id=>document.getElementById(id),input=document.querySelector('input');
+for(const [k,q] of Object.entries({'Nasr City':'Red Rising in Nasr City?','Giza':'طب الجيزة؟','Daily upload':'Red Rising في الدقي','Phone only':'Red Rising في المعادي','Similar books':'Similar to Red Rising in Nasr City?','Check R17':'R17','Run tests':'/tests'})){
+const btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>{input.value=q;document.forms[0].requestSubmit()};el('ideas').append(btn)}
+document.forms[0].onsubmit=async e=>{e.preventDefault();const q=input.value;let [status,reply]=await(await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})).json();el('status').textContent=status;el('question').textContent=q;el('response').replaceChildren();for(let line of reply.trim().split('\n')){let d=document.createElement('div');d.dir='auto';d.textContent=line;el('response').append(d)}input.value=''}
+</script></html>

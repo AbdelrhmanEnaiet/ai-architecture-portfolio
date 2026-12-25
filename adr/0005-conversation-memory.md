@@ -31,9 +31,9 @@ The latest explicit user correction wins. Clear superseded information from both
 
 Start with N = 10 and M = 4 messages. At message 14 summarize 1–4. At 18 combine that summary with 5–8. Tune against correction accuracy and latency. Start with a 2,000-token window and 500-token summary. Trigger early compaction if needed. If reliable context cannot fit, ask for clarification before applying uncertain constraints.
 
-Store active turns in short-lived SQL storage in Egypt, scoped to authenticated owner and conversation. Keep a summary, version, last compacted message ID and update time. Expire session content under the retention policy. Quality review requires separate consent. Send only scrubbed, minimized inputs through the Adaptor Layer, including compaction calls.
+Store active turns in short-lived SQL storage in Egypt, scoped to authenticated owner and conversation. Keep a summary, version, last compacted message ID and update time. Delete the summary and remaining turns at 24 hours of inactivity or seven days from creation, whichever comes first. Only saved preference tags and shortlisted books persist across sessions. Send only scrubbed, minimized inputs through the Adaptor Layer, including compaction calls.
 
-A background worker reads a contiguous prefix after the checkpoint. Validate the response against a typed schema. Atomically advance the summary and checkpoint only if the previous version still matches. On a race, reload and recompute. On failure, retain the previous summary and uncovered messages for retry. Expire covered messages according to policy. Never silently skip a turn.
+A background worker reads a contiguous prefix after the checkpoint. Validate the response against a typed schema. Atomically advance the summary and checkpoint only if the previous version still matches. On a race, reload and recompute. On failure, retain the previous summary and uncovered messages for retry. Delete covered messages after a successful commit. Never silently skip a turn.
 
 ## Trade-offs and checks
 
